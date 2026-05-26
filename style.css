@@ -207,6 +207,103 @@ body {
   to   { transform: scale(1.06) translateY(-8px); }
 }
 
+/* Secondary button style (outlined) */
+.btn-secondary {
+  background: transparent;
+  border: 2px solid #7ec8e3;
+  color: #7ec8e3;
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background: rgba(126, 200, 227, 0.15);
+  border-color: #a8d8ea;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* ============================================================
+   QR Code Modal
+   ============================================================ */
+.qr-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 40;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.qr-modal.hidden { display: none; }
+
+.qr-box {
+  background: #1a1a3a;
+  border: 2px solid #7ec8e3;
+  border-radius: 12px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+}
+
+.qr-box h3 {
+  font-size: 1.3rem;
+  color: #7ec8e3;
+}
+
+.qr-instruction {
+  font-size: 0.88rem;
+  color: #bbb;
+  line-height: 1.5;
+}
+
+#qr-img-wrap {
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 220px;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#qr-img {
+  display: block;
+  border-radius: 4px;
+}
+
+.qr-url {
+  font-size: 0.75rem;
+  color: #7ec8e3;
+  word-break: break-all;
+  max-width: 100%;
+  background: rgba(255,255,255,0.06);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-family: monospace;
+}
+
+.qr-warning {
+  font-size: 0.8rem;
+  color: #f5a623;
+  line-height: 1.5;
+  background: rgba(245, 166, 35, 0.1);
+  border: 1px solid rgba(245, 166, 35, 0.35);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.qr-warning.hidden { display: none; }
+
 /* ============================================================
    Responsive — narrow screens / mobile
    ============================================================ */

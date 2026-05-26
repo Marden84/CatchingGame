@@ -36,6 +36,22 @@
       </p>
       <button id="start-btn" class="btn">Start Game</button>
       <p class="hint">Press <strong>SPACE</strong> or tap to start</p>
+      <button id="qr-btn" class="btn btn-secondary">📱 Play on Phone</button>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div id="qr-modal" class="qr-modal hidden">
+      <div class="qr-box">
+        <h3>📱 Play on your Phone</h3>
+        <p class="qr-instruction">Scan this QR code with your phone.<br/>Both devices must be on the same Wi-Fi.</p>
+        <div id="qr-img-wrap">
+          <img id="qr-img" src="" alt="QR Code" width="200" height="200" />
+        </div>
+        <p id="qr-url-text" class="qr-url"></p>
+        <p id="qr-warning" class="qr-warning hidden"></p>
+        <button id="qr-copy-btn" class="btn btn-secondary">📋 Copy URL</button>
+        <button id="qr-close-btn" class="btn">Close</button>
+      </div>
     </div>
 
     <!-- Pause Screen -->
@@ -62,5 +78,63 @@
   </div>
 
   <script src="game.js"></script>
+
+  <!-- QR code logic — independent of game.js -->
+  <script>
+    (function () {
+      const QR_API = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=';
+
+      function getNetworkUrl() {
+        const { protocol, hostname, port, pathname } = window.location;
+        // Build clean URL up to (and including) the directory
+        const base = protocol + '//' + hostname + (port ? ':' + port : '') + pathname;
+        return { protocol, hostname, url: base };
+      }
+
+      document.getElementById('qr-btn').addEventListener('click', function () {
+        const modal   = document.getElementById('qr-modal');
+        const img     = document.getElementById('qr-img');
+        const urlText = document.getElementById('qr-url-text');
+        const warning = document.getElementById('qr-warning');
+        const { protocol, hostname, url } = getNetworkUrl();
+
+        urlText.textContent = url;
+        warning.classList.add('hidden');
+        img.src = '';
+
+        if (protocol === 'file:') {
+          warning.textContent = '⚠️ Du verwendest file:// – starte zuerst start_server.py, dann funktioniert der QR-Code.';
+          warning.classList.remove('hidden');
+          img.alt = '(kein QR verfügbar)';
+        } else if (hostname === 'localhost' || hostname === '127.0.0.1') {
+          warning.textContent = '⚠️ Das ist "localhost" – dein Handy kann darauf nicht zugreifen. Starte start_server.py und öffne die Netzwerk-URL (z.B. http://192.168.x.x:8080).';
+          warning.classList.remove('hidden');
+          img.alt = '(kein QR verfügbar)';
+        } else {
+          img.src = QR_API + encodeURIComponent(url);
+          img.alt = 'QR Code';
+        }
+
+        modal.classList.remove('hidden');
+      });
+
+      document.getElementById('qr-close-btn').addEventListener('click', function () {
+        document.getElementById('qr-modal').classList.add('hidden');
+      });
+
+      // Close on backdrop click
+      document.getElementById('qr-modal').addEventListener('click', function (e) {
+        if (e.target === this) this.classList.add('hidden');
+      });
+
+      document.getElementById('qr-copy-btn').addEventListener('click', function () {
+        const url = document.getElementById('qr-url-text').textContent;
+        navigator.clipboard.writeText(url).then(() => {
+          this.textContent = '✅ Kopiert!';
+          setTimeout(() => { this.textContent = '📋 Copy URL'; }, 2000);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
