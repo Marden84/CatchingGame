@@ -3,7 +3,9 @@
     "allow": [
       "Bash(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\41764\\\\Documents\\\\GitHub\\\\CatchingGame\\\\images\" -Force)",
       "Bash(Out-Null)",
-      "Bash(Write-Output \"done\")"
+      "Bash(Write-Output \"done\")",
+      "Bash(gh auth *)",
+      "Bash(git remote *)"
     ]
   }
 }
